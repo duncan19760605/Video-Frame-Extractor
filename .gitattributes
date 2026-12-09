@@ -1,5 +1,8 @@
-# 文字檔一律以 LF 存入版控，由 git 在簽出時依平台轉換
-* text=auto
+# 文字檔一律以 LF 存入版控，且簽出時也維持 LF。
+# 刻意不依平台轉成 CRLF：cargo / rustfmt 等 Rust 工具鏈會把 Cargo.toml 等檔案
+# 重寫為 LF，若簽出為 CRLF，每次 tauri build 後 git 都會把這些檔案誤判為已修改
+# （內容相同、只有換行不同），容易被誤 commit。
+* text=auto eol=lf
 
 # Windows 專用腳本簽出時保持 CRLF
 *.ps1 text eol=crlf
