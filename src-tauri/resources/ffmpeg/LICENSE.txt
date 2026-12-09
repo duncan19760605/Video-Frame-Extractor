@@ -1,0 +1,18 @@
+FFmpeg and FFprobe are distributed under the terms of the GNU General
+Public License (GPL) version 2 or (at your option) any later version.
+
+This application bundles FFmpeg and FFprobe binaries built by
+BtbN/FFmpeg-Builds (https://github.com/BtbN/FFmpeg-Builds), built from
+the FFmpeg source (https://ffmpeg.org/).
+
+The complete source code of FFmpeg and the full text of the GPL license
+are available at the URLs above. The full GPL license text is included in
+the FFmpeg source distribution.
+
+Build version: ffmpeg-master-latest-win64-gpl (BtbN)
+Obtained: 2026-08-01
+
+FFmpeg Copyright (c) 2000-2026 the FFmpeg developers.
+
+This application ("Video Frame Extractor") uses FFmpeg as a sidecar
+process and is not affiliated with or endorsed by the FFmpeg project.

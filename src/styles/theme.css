@@ -1,0 +1,167 @@
+/* 翻譯自 ThemeResources.xaml — 科技風格深色主題 */
+:root {
+  /* 色彩 */
+  --c-window: #050e18;
+  --c-panel: #071625;
+  --c-panel-raised: #0a1d2f;
+  --c-cyan: #00d9ff;
+  --c-cyan-soft: #52e8ff;
+  --c-text-primary: #e8fbff;
+  --c-text-secondary: #78bdd0;
+  --c-border: #0e7798;
+  --c-danger: #ff5f6d;
+  --c-success: #4ade80;
+
+  /* 尺寸 */
+  --radius: 12px;
+  --radius-sm: 9px;
+  --radius-lg: 10px;
+
+  --font: "Microsoft JhengHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  background: var(--c-window);
+  color: var(--c-text-primary);
+  font-family: var(--font);
+  font-size: 14px;
+  user-select: none;
+  overflow: hidden;
+}
+
+::selection { background: var(--c-cyan); color: #02121b; }
+
+/* Section card — 對應 SectionCardStyle */
+.card {
+  background: var(--c-panel);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+/* Section title — 對應 SectionTitleStyle */
+.section-title {
+  color: var(--c-cyan);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 14px;
+  display: block;
+}
+
+/* Primary button — 對應 PrimaryButtonStyle */
+.btn-primary {
+  color: #02121b;
+  background: var(--c-cyan);
+  border: 1px solid var(--c-cyan-soft);
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  min-height: 48px;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: filter .15s, transform .05s;
+}
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-primary:active { transform: scale(.98); }
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Secondary button — 對應 SecondaryButtonStyle */
+.btn-secondary {
+  color: var(--c-cyan-soft);
+  background: transparent;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.btn-secondary:hover { background: rgba(0, 217, 255, .08); border-color: var(--c-cyan); }
+.btn-secondary:disabled { opacity: .4; cursor: not-allowed; }
+
+.btn-danger { color: var(--c-danger); border-color: var(--c-danger); }
+.btn-danger:hover { background: rgba(255, 95, 109, .1); }
+
+/* Form controls */
+.input, .select, .numberbox {
+  width: 100%;
+  background: #030b12;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  color: var(--c-text-primary);
+  padding: 9px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s;
+}
+.input:focus, .select:focus, .numberbox:focus { border-color: var(--c-cyan); }
+.select { appearance: none; cursor: pointer; }
+
+label.field {
+  display: block;
+  color: var(--c-text-primary);
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.hint { color: var(--c-text-secondary); font-size: 12px; margin-top: 4px; }
+
+/* Checkbox */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-text-primary);
+  cursor: pointer;
+  padding: 4px 0;
+}
+.checkbox input {
+  appearance: none;
+  width: 18px; height: 18px;
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+  background: #030b12;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+.checkbox input:checked {
+  background: var(--c-cyan);
+  border-color: var(--c-cyan);
+}
+.checkbox input:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  color: #02121b;
+  font-size: 13px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Progress bar */
+.progress {
+  height: 8px;
+  background: #030b12;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress > .bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-cyan), var(--c-cyan-soft));
+  border-radius: 99px;
+  transition: width .2s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--c-window); }
+::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-cyan); }
+
+/* Drag region for title bar (Tauri) */
+.drag-region { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }

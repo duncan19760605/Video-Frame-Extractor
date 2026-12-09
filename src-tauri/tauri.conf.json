@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Video Frame Extractor",
+  "version": "0.3.1",
+  "identifier": "com.genius-teams.frame-extractor",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "FFmpeg 影片轉圖片工具",
+        "width": 1180,
+        "height": 800,
+        "minWidth": 980,
+        "minHeight": 720,
+        "resizable": true,
+        "decorations": true,
+        "dragDropEnabled": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": ["resources/ffmpeg/ffmpeg.exe", "resources/ffmpeg/ffprobe.exe", "resources/ffmpeg/LICENSE.txt"],
+    "copyright": "© 2026 Genius Teams",
+    "category": "DeveloperTool",
+    "shortDescription": "FFmpeg 影片畫面擷取工具",
+    "longDescription": "以 FFmpeg 為核心的圖形化影片畫面擷取工具，保留原始解析度，支援批次匯出。"
+  }
+}

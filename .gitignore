@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Bundled FFmpeg binaries — 各約 138 MB，單檔超過 GitHub 100 MB 上限。
+# 請以 scripts/download-ffmpeg.ps1 下載取得（詳見 README）。
+# 注意：resources/ffmpeg/LICENSE.txt 必須保留在版控內（規格 §17.3）。
+/src-tauri/resources/ffmpeg/*.exe
+
+# 發佈產物（安裝檔／可攜版）— 改由 GitHub Releases 承載
+/release/
+*.rar
+*.zip
+
+# Runtime
+output/
+logs/
+config/settings.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

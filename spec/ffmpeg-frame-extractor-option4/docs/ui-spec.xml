@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui-spec name="FFmpeg Frame Extractor" version="0.1" platform="Windows">
+  <theme id="option-4-tech">
+    <color name="window" value="#050E18" />
+    <color name="panel" value="#071625" />
+    <color name="accent" value="#00D9FF" />
+    <color name="text-primary" value="#E8FBFF" />
+    <color name="text-secondary" value="#78BDD0" />
+    <color name="border" value="#0E7798" />
+    <corner-radius value="12" unit="px" />
+  </theme>
+  <window min-width="980" min-height="720" default-width="1180" default-height="800">
+    <section id="upload" required="true" />
+    <section id="video-info" required="true" />
+    <section id="capture-settings" required="true" />
+    <section id="output-settings" required="true" />
+    <section id="progress" required="true" />
+  </window>
+  <actions>
+    <action id="select-video" event="open-file-picker" />
+    <action id="start-extraction" event="launch-ffmpeg" />
+    <action id="cancel-extraction" event="terminate-ffmpeg" />
+    <action id="open-output" event="open-folder" />
+  </actions>
+</ui-spec>

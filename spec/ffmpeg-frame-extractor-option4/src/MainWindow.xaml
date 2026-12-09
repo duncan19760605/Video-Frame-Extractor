@@ -1,0 +1,147 @@
+<Window
+    x:Class="FrameExtractor.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="FFmpeg 影片轉圖片工具">
+
+    <Grid Background="{StaticResource WindowBrush}" MinWidth="980" MinHeight="720">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#06111D" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="24,18">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Image Width="44" Height="44" Source="ms-appx:///Assets/Square44x44Logo.png" />
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="FFmpeg 影片轉圖片工具" Foreground="{StaticResource TextPrimaryBrush}" FontSize="23" FontWeight="Bold" />
+                    <TextBlock Text="最高解析度 · 每秒擷取 · 批次匯出" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" />
+                </StackPanel>
+                <Button Grid.Column="2" Content="☰" Style="{StaticResource SecondaryButtonStyle}" Width="44" Height="40" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid Padding="24" ColumnSpacing="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.05*" />
+                    <ColumnDefinition Width="0.95*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="18">
+                    <Border Style="{StaticResource SectionCardStyle}" MinHeight="300">
+                        <StackPanel>
+                            <TextBlock Text="上傳影片" Style="{StaticResource SectionTitleStyle}" />
+                            <Border x:Name="DropZone" Background="#030B12" BorderBrush="{StaticResource CyanBrush}" BorderThickness="1" CornerRadius="12" Padding="24" AllowDrop="True">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+                                    <FontIcon Glyph="&#xE898;" FontSize="62" Foreground="{StaticResource CyanBrush}" />
+                                    <TextBlock Text="點擊或拖曳影片到此處上傳" Foreground="{StaticResource TextPrimaryBrush}" FontSize="17" FontWeight="SemiBold" />
+                                    <TextBlock Text="支援 mp4、mov、mkv、avi、webm 等 FFmpeg 可讀格式" Foreground="{StaticResource TextSecondaryBrush}" TextAlignment="Center" />
+                                    <Button Content="選擇影片" Style="{StaticResource SecondaryButtonStyle}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="影片資訊" Style="{StaticResource SectionTitleStyle}" />
+                            <Grid RowSpacing="11" ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="檔案名稱" Foreground="{StaticResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="尚未上傳" Foreground="{StaticResource TextPrimaryBrush}" />
+                                <TextBlock Grid.Column="2" Text="解析度" Foreground="{StaticResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="3" Text="-" Foreground="{StaticResource TextPrimaryBrush}" />
+                                <TextBlock Grid.Row="1" Text="影片長度" Foreground="{StaticResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="-" Foreground="{StaticResource TextPrimaryBrush}" />
+                                <TextBlock Grid.Row="1" Grid.Column="2" Text="原始 FPS" Foreground="{StaticResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Row="1" Grid.Column="3" Text="-" Foreground="{StaticResource TextPrimaryBrush}" />
+                                <TextBlock Grid.Row="2" Text="檔案大小" Foreground="{StaticResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="-" Foreground="{StaticResource TextPrimaryBrush}" />
+                                <TextBlock Grid.Row="2" Grid.Column="2" Text="編碼格式" Foreground="{StaticResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Row="2" Grid.Column="3" Text="-" Foreground="{StaticResource TextPrimaryBrush}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Spacing="18">
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel Spacing="15">
+                            <TextBlock Text="擷取設定" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="每秒擷取幾張照片" Foreground="{StaticResource TextPrimaryBrush}" />
+                            <NumberBox x:Name="FramesPerSecondBox" Value="1" Minimum="0.01" SmallChange="0.1" SpinButtonPlacementMode="Inline" />
+                            <TextBlock Text="例如：1 表示每秒 1 張；0.5 表示每 2 秒 1 張" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
+                            <TextBlock Text="擷取解析度" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,6,0,0" />
+                            <ComboBox SelectedIndex="0">
+                                <ComboBoxItem Content="最高解析度（保留影片原始尺寸）" />
+                                <ComboBoxItem Content="1920 × 1080" />
+                                <ComboBoxItem Content="1280 × 720" />
+                            </ComboBox>
+                            <CheckBox Content="自動套用影片旋轉資訊" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel Spacing="14">
+                            <TextBlock Text="輸出設定" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="輸出格式" Foreground="{StaticResource TextPrimaryBrush}" />
+                            <ComboBox SelectedIndex="0">
+                                <ComboBoxItem Content="PNG（無損）" />
+                                <ComboBoxItem Content="JPEG（高品質）" />
+                            </ComboBox>
+                            <TextBlock Text="輸出資料夾" Foreground="{StaticResource TextPrimaryBrush}" />
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Text="./output" />
+                                <Button Grid.Column="1" Content="瀏覽" Style="{StaticResource SecondaryButtonStyle}" />
+                            </Grid>
+                            <CheckBox Content="依影片名稱建立子資料夾" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" />
+                            <CheckBox Content="完成後開啟輸出資料夾" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Button Content="▶  開始擷取" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="#06111D" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="24,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Ellipse Width="8" Height="8" Fill="{StaticResource CyanBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="就緒" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                </StackPanel>
+                <ProgressBar Grid.Column="1" Margin="24,0" Value="0" Height="6" VerticalAlignment="Center" />
+                <Button Grid.Column="2" Content="開啟輸出資料夾" Style="{StaticResource SecondaryButtonStyle}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

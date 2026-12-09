@@ -1,0 +1,30 @@
+<ContentDialog
+    x:Class="FrameExtractor.SettingsDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="設定"
+    PrimaryButtonText="儲存"
+    CloseButtonText="取消"
+    DefaultButton="Primary">
+    <StackPanel Spacing="14" MinWidth="520">
+        <TextBlock Text="FFmpeg 路徑" />
+        <Grid ColumnSpacing="10">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox PlaceholderText="自動使用內建 ffmpeg.exe" />
+            <Button Grid.Column="1" Content="瀏覽" />
+        </Grid>
+        <TextBlock Text="FFprobe 路徑" />
+        <Grid ColumnSpacing="10">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox PlaceholderText="自動使用內建 ffprobe.exe" />
+            <Button Grid.Column="1" Content="瀏覽" />
+        </Grid>
+        <ToggleSwitch Header="啟動時檢查 FFmpeg" IsOn="True" />
+        <ToggleSwitch Header="記住上次輸出設定" IsOn="True" />
+        <ComboBox Header="同時執行工作數量" SelectedIndex="0">
+            <ComboBoxItem Content="1（建議）" />
+            <ComboBoxItem Content="2" />
+            <ComboBoxItem Content="3" />
+        </ComboBox>
+    </StackPanel>
+</ContentDialog>
