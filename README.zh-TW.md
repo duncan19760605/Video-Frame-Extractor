@@ -60,7 +60,8 @@ Windows 桌面應用，以 Tauri 2（Rust）+ Vue 3 開發，操作介面為繁�
 ## 環境需求
 
 - Windows x64
-- [Node.js](https://nodejs.org/) 與 [pnpm](https://pnpm.io/)
+- [Node.js](https://nodejs.org/) 與 [pnpm](https://pnpm.io/) **11 或更新版本**
+  （`pnpm-workspace.yaml` 使用 pnpm 11 才有的 `allowBuilds` 鍵）
 - [Rust](https://rustup.rs/) **1.77 或更新版本**
 - Microsoft Visual C++ Build Tools 與 WebView2 執行環境
   （參見 [Tauri 的前置需求](https://v2.tauri.app/start/prerequisites/)）

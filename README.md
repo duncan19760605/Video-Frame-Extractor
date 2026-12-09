@@ -69,7 +69,8 @@ for the full specification.
 ## Requirements
 
 - Windows x64
-- [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/)
+- [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/) **11 or newer**
+  (`pnpm-workspace.yaml` uses the `allowBuilds` key, introduced in pnpm 11)
 - [Rust](https://rustup.rs/) **1.77 or newer**
 - Microsoft Visual C++ Build Tools and the WebView2 runtime
   (see [Tauri's prerequisites](https://v2.tauri.app/start/prerequisites/))

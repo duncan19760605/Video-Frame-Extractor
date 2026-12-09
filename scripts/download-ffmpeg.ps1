@@ -1,4 +1,4 @@
-# 下載 FFmpeg / FFprobe 至 src-tauri/resources/ffmpeg（規格 §17.1／§17.3）
+﻿# 下載 FFmpeg / FFprobe 至 src-tauri/resources/ffmpeg（規格 §17.1／§17.3）
 # 預設來源：BtbN/FFmpeg-Builds (GitHub CDN，gpl 全功能 build，含 ffmpeg/ffprobe)
 [CmdletBinding()]
 param(
